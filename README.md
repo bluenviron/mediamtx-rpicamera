@@ -1,5 +1,8 @@
 # mediamtx-rpicamera
 
+[![Test](https://github.com/bluenviron/mediamtx-rpicamera/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/bluenviron/mediamtx-rpicamera/actions/workflows/test.yml?query=branch%3Amain)
+[![Lint](https://github.com/bluenviron/mediamtx-rpicamera/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/bluenviron/mediamtx-rpicamera/actions/workflows/lint.yml?query=branch%3Amain)
+
 Raspberry Pi Camera component for [MediaMTX](https://github.com/bluenviron/mediamtx).
 
 This is a C-based executable that pulls the Raspberry Camera video feed, encodes it and makes the compressed video available to the server, while listening for incoming commands.
@@ -97,7 +100,9 @@ Check MediaMTX documentation for instructions on how to use the compiled compone
 
 ## License
 
-All the code in this repository is released under the [MIT License](LICENSE). Compiled binaries include or make use of some third-party dependencies:
+All the code in this repository is released under the [MIT License](LICENSE).
+
+Compiled binaries include or make use of some third-party dependencies:
 
 - libcamera, released under the [LGPL-2.1 License](https://github.com/raspberrypi/libcamera/blob/main/COPYING.rst)
 - freetype, released under the [FreeType License](https://github.com/freetype/freetype/blob/master/LICENSE.TXT)
