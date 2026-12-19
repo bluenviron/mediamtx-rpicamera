@@ -40,6 +40,14 @@ jobs:
           path: build/mtxrpicam_64.tar.gz
           name: mtxrpicam_64.tar.gz
 
+  build_64_ext_bookworm_050:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: make -f utils.mk build_64_ext_bookworm_050
+
   test_bookworm_32:
     needs: build_32
     runs-on: ubuntu-26.04
