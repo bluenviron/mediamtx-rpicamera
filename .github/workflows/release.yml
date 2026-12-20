@@ -52,12 +52,12 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: mtxrpicam_32.tar.gz
-          path: binaries/
+          path: binaries
 
       - uses: actions/download-artifact@v8
         with:
           name: mtxrpicam_64.tar.gz
-          path: binaries/
+          path: binaries
 
       - run: sha256sum -b * > checksums.sha256
         working-directory: binaries
@@ -68,8 +68,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: binaries
-          path: binaries
+          name: checksums.sha256
+          path: binaries/checksums.sha256
 
   github_release:
     needs: notarize
@@ -78,11 +78,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: binaries
           path: binaries
+          merge-multiple: true
 
       - run: |
           gh release create "$GITHUB_REF_NAME" binaries/mtxrpicam_32.tar.gz binaries/mtxrpicam_64.tar.gz binaries/checksums.sha256 \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+            --repo "$GITHUB_REPOSITORY" --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}
