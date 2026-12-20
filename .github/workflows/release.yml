@@ -42,7 +42,7 @@ jobs:
           path: build/mtxrpicam_64.tar.gz
           name: mtxrpicam_64.tar.gz
 
-  pre_release:
+  notarize:
     needs:
       - build_32
       - build_64
@@ -59,7 +59,8 @@ jobs:
           name: mtxrpicam_64.tar.gz
           path: binaries/
 
-      - run: cd binaries && sha256sum -b * > checksums.sha256
+      - run: sha256sum -b * > checksums.sha256
+        working-directory: binaries
 
       - uses: actions/attest@v4.2.2
         with:
@@ -71,8 +72,7 @@ jobs:
           path: binaries
 
   github_release:
-    needs:
-      - pre_release
+    needs: notarize
     runs-on: ubuntu-26.04
 
     steps:
@@ -81,29 +81,8 @@ jobs:
           name: binaries
           path: binaries
 
-      - uses: actions/github-script@v9
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            const fs = require('fs').promises;
-            const { repo: { owner, repo } } = context;
-
-            const currentRelease = context.ref.split('/')[2];
-
-            const res = await github.rest.repos.createRelease({
-              owner,
-              repo,
-              tag_name: currentRelease,
-              name: currentRelease,
-            });
-            const release_id = res.data.id;
-
-            for (const name of await fs.readdir('./binaries/')) {
-              await github.rest.repos.uploadReleaseAsset({
-                owner,
-                repo,
-                release_id,
-                name,
-                data: await fs.readFile(`./binaries/${name}`),
-              });
-            }
+      - run: |
+          gh release create "$GITHUB_REF_NAME" binaries/mtxrpicam_32.tar.gz binaries/mtxrpicam_64.tar.gz binaries/checksums.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
