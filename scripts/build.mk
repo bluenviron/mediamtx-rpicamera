@@ -1,7 +1,7 @@
 build: build_32 build_64
 
 define DOCKERFILE_BUILD_32
-FROM base_bookworm_32
+FROM base_previous_os_32
 RUN apt update && apt install -y --no-install-recommends \
     g++ \
     xxd \
@@ -19,13 +19,13 @@ RUN meson setup build && DESTDIR=./prefix ninja -C build install
 endef
 export DOCKERFILE_BUILD_32
 
-build_32: base_bookworm_32
+build_32: base_previous_os_32
 	echo "$$DOCKERFILE_BUILD_32" | docker build --platform=linux/arm/v7 . -f - -t build_32
 	mkdir -p build
 	docker run --rm -v $(shell pwd):/o build_32 sh -c "rm -rf /o/build/mtxrpicam_32 && mv /s/build/mtxrpicam_32 /o/build/"
 
 define DOCKERFILE_BUILD_64
-FROM base_bookworm_64
+FROM base_previous_os_64
 RUN apt update && apt install -y --no-install-recommends \
     g++ \
     make \
@@ -45,13 +45,13 @@ RUN meson setup build && DESTDIR=./prefix ninja -C build install
 endef
 export DOCKERFILE_BUILD_64
 
-build_64: base_bookworm_64
+build_64: base_previous_os_64
 	echo "$$DOCKERFILE_BUILD_64" | docker build --platform=linux/arm64 . -f - -t build_64
 	mkdir -p build
 	docker run --rm -v $(shell pwd):/o build_64 sh -c "rm -rf /o/build/mtxrpicam_64 && mv /s/build/mtxrpicam_64 /o/build/"
 
-define DOCKERFILE_BUILD_64_EXT_BOOKWORM_050
-FROM base_bookworm_64
+define DOCKERFILE_BUILD_64_MIN_EXT_LIBCAMERA
+FROM base_previous_os_64
 RUN apt update && apt install -y --no-install-recommends \
     g++ \
     make \
@@ -70,9 +70,9 @@ WORKDIR /s
 COPY . .
 RUN meson setup --wrap-mode=default build && DESTDIR=./prefix ninja -C build install
 endef
-export DOCKERFILE_BUILD_64_EXT_BOOKWORM_050
+export DOCKERFILE_BUILD_64_MIN_EXT_LIBCAMERA
 
-build_64_ext_bookworm_050: base_bookworm_64
-	echo "$$DOCKERFILE_BUILD_64_EXT_BOOKWORM_050" | docker build --platform=linux/arm64 . -f - -t build_64
+build_64_min_ext_libcamera: base_previous_os_64
+	echo "$$DOCKERFILE_BUILD_64_MIN_EXT_LIBCAMERA" | docker build --platform=linux/arm64 . -f - -t build_64
 	mkdir -p build
 	docker run --rm -v $(shell pwd):/o build_64 sh -c "rm -rf /o/build/mtxrpicam_64 && mv /s/build/mtxrpicam_64 /o/build/"

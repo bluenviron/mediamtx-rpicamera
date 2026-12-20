@@ -14,7 +14,7 @@ help:
 	@echo "  build                      cross-build folders for all architectures"
 	@echo "  build_32                   cross-build folder for 32-bit arch"
 	@echo "  build_64                   cross-build folder for 64-bit arch"
-	@echo "  build_64_ext_bookworm_050  cross-build folder for 64-bit using external bookworm libcamera 0.5.0"
+	@echo "  build_64_min_ext_libcamera cross-build folder for 64-bit using external libcamera with min. supported version"
 	@echo "  test                       run tests on all supported OSes and archs"
 	@echo ""
 

@@ -40,15 +40,15 @@ jobs:
           path: build/mtxrpicam_64.tar.gz
           name: mtxrpicam_64.tar.gz
 
-  build_64_ext_bookworm_050:
+  build_64_min_ext_libcamera:
     runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v7
 
-      - run: make -f utils.mk build_64_ext_bookworm_050
+      - run: make -f utils.mk build_64_min_ext_libcamera
 
-  test_bookworm_32:
+  test_previous_os_32:
     needs: build_32
     runs-on: ubuntu-26.04
 
@@ -62,9 +62,9 @@ jobs:
 
       - run: cd build && tar xvf mtxrpicam_32.tar.gz
 
-      - run: make -f utils.mk test_bookworm_32
+      - run: make -f utils.mk test_previous_os_32
 
-  test_bookworm_64:
+  test_previous_os_64:
     needs: build_64
     runs-on: ubuntu-26.04
 
@@ -78,9 +78,9 @@ jobs:
 
       - run: cd build && tar xvf mtxrpicam_64.tar.gz
 
-      - run: make -f utils.mk test_bookworm_64
+      - run: make -f utils.mk test_previous_os_64
 
-  test_trixie_32:
+  test_current_os_32:
     needs: build_32
     runs-on: ubuntu-26.04
 
@@ -94,9 +94,9 @@ jobs:
 
       - run: cd build && tar xvf mtxrpicam_32.tar.gz
 
-      - run: make -f utils.mk test_trixie_32
+      - run: make -f utils.mk test_current_os_32
 
-  test_trixie_64:
+  test_current_os_64:
     needs: build_64
     runs-on: ubuntu-26.04
 
@@ -110,4 +110,4 @@ jobs:
 
       - run: cd build && tar xvf mtxrpicam_64.tar.gz
 
-      - run: make -f utils.mk test_trixie_64
+      - run: make -f utils.mk test_current_os_64
