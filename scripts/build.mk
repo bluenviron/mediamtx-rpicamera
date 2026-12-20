@@ -49,3 +49,30 @@ build_64: base_bookworm_64
 	echo "$$DOCKERFILE_BUILD_64" | docker build --platform=linux/arm64 . -f - -t build_64
 	mkdir -p build
 	docker run --rm -v $(shell pwd):/o build_64 sh -c "rm -rf /o/build/mtxrpicam_64 && mv /s/build/mtxrpicam_64 /o/build/"
+
+define DOCKERFILE_BUILD_64_EXT_BOOKWORM_050
+FROM base_bookworm_64
+RUN apt update && apt install -y --no-install-recommends \
+    g++ \
+    make \
+    xxd \
+    wget \
+    git \
+    cmake \
+    meson \
+    patch \
+    pkg-config \
+    python3-jinja2 \
+    python3-yaml \
+    python3-ply \
+    libcamera-dev=0.5.2+rpt20250903-1~bpo12+1
+WORKDIR /s
+COPY . .
+RUN meson setup --wrap-mode=default build && DESTDIR=./prefix ninja -C build install
+endef
+export DOCKERFILE_BUILD_64_EXT_BOOKWORM_050
+
+build_64_ext_bookworm_050: base_bookworm_64
+	echo "$$DOCKERFILE_BUILD_64_EXT_BOOKWORM_050" | docker build --platform=linux/arm64 . -f - -t build_64
+	mkdir -p build
+	docker run --rm -v $(shell pwd):/o build_64 sh -c "rm -rf /o/build/mtxrpicam_64 && mv /s/build/mtxrpicam_64 /o/build/"
