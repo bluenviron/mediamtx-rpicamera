@@ -3,7 +3,7 @@ enable_multiarch:
 
 ############################################################################
 
-define DOCKERFILE_BASE_BOOKWORM_32
+define DOCKERFILE_BASE_PREVIOUS_OS_32
 FROM $(DEBIAN_BOOKWORM_IMAGE)
 
 # even though the base image is armv7,
@@ -23,12 +23,12 @@ RUN apt update && apt install --reinstall -y \
     libstdc++6 \
     && rm -rf /var/lib/apt/lists/*
 endef
-export DOCKERFILE_BASE_BOOKWORM_32
+export DOCKERFILE_BASE_PREVIOUS_OS_32
 
-base_bookworm_32: enable_multiarch
-	echo "$$DOCKERFILE_BASE_BOOKWORM_32" | docker build --platform=linux/arm/v7 - -t base_bookworm_32
+base_previous_os_32: enable_multiarch
+	echo "$$DOCKERFILE_BASE_PREVIOUS_OS_32" | docker build --platform=linux/arm/v7 - -t base_previous_os_32
 
-define DOCKERFILE_BASE_BOOKWORM_64
+define DOCKERFILE_BASE_PREVIOUS_OS_64
 FROM $(DEBIAN_BOOKWORM_IMAGE)
 
 RUN apt update \
@@ -37,14 +37,14 @@ RUN apt update \
     && echo "deb http://archive.raspberrypi.org/debian bookworm main" > /etc/apt/sources.list.d/raspi.list \
     && rm -rf /var/lib/apt/lists/*
 endef
-export DOCKERFILE_BASE_BOOKWORM_64
+export DOCKERFILE_BASE_PREVIOUS_OS_64
 
-base_bookworm_64: enable_multiarch
-	echo "$$DOCKERFILE_BASE_BOOKWORM_64" | docker build --platform=linux/arm64 - -t base_bookworm_64
+base_previous_os_64: enable_multiarch
+	echo "$$DOCKERFILE_BASE_PREVIOUS_OS_64" | docker build --platform=linux/arm64 - -t base_previous_os_64
 
 ############################################################################
 
-define DOCKERFILE_BASE_TRIXIE_32
+define DOCKERFILE_BASE_CURRENT_OS_32
 FROM $(DEBIAN_TRIXIE_IMAGE)
 
 # even though the base image is armv7,
@@ -72,12 +72,12 @@ RUN apt update && apt install --reinstall -y \
     libstdc++6 \
     && rm -rf /var/lib/apt/lists/*
 endef
-export DOCKERFILE_BASE_TRIXIE_32
+export DOCKERFILE_BASE_CURRENT_OS_32
 
-base_trixie_32: enable_multiarch
-	echo "$$DOCKERFILE_BASE_TRIXIE_32" | docker build --platform=linux/arm/v7 - -t base_trixie_32
+base_current_os_32: enable_multiarch
+	echo "$$DOCKERFILE_BASE_CURRENT_OS_32" | docker build --platform=linux/arm/v7 - -t base_current_os_32
 
-define DOCKERFILE_BASE_TRIXIE_64
+define DOCKERFILE_BASE_CURRENT_OS_64
 FROM $(DEBIAN_TRIXIE_IMAGE)
 
 RUN apt update \
@@ -89,7 +89,7 @@ RUN apt update \
     && sed -i "s/RELEASE/trixie/g" /etc/apt/sources.list.d/raspi.sources \
     && rm -rf /var/lib/apt/lists/*
 endef
-export DOCKERFILE_BASE_TRIXIE_64
+export DOCKERFILE_BASE_CURRENT_OS_64
 
-base_trixie_64: enable_multiarch
-	echo "$$DOCKERFILE_BASE_TRIXIE_64" | docker build --platform=linux/arm64 - -t base_trixie_64
+base_current_os_64: enable_multiarch
+	echo "$$DOCKERFILE_BASE_CURRENT_OS_64" | docker build --platform=linux/arm64 - -t base_current_os_64
