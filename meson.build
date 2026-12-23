@@ -5,7 +5,7 @@ project(
     meson_version : '>=1.0.0',
     default_options: [
         # 'c_std=c18',
-        'cpp_std=c++17',
+        'cpp_std=c++20',
         'buildtype=release',
         'strip=true',
         'prefix=/',

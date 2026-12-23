@@ -36,7 +36,6 @@ using libcamera::Rectangle;
 using libcamera::Request;
 using libcamera::SharedFD;
 using libcamera::Size;
-using libcamera::Span;
 using libcamera::Stream;
 using libcamera::StreamConfiguration;
 using libcamera::StreamRole;
@@ -460,46 +459,45 @@ static void fill_dynamic_controls(ControlList *ctrls,
 
     int exposure_mode;
     if (strcmp(params->exposure, "short") == 0) {
-        exposure_mode = controls::ExposureShort;
+        exposure_mode = controls::AeExposureModeShort;
     } else if (strcmp(params->exposure, "long") == 0) {
-        exposure_mode = controls::ExposureLong;
+        exposure_mode = controls::AeExposureModeLong;
     } else if (strcmp(params->exposure, "custom") == 0) {
-        exposure_mode = controls::ExposureCustom;
+        exposure_mode = controls::AeExposureModeCustom;
     } else {
-        exposure_mode = controls::ExposureNormal;
+        exposure_mode = controls::AeExposureModeNormal;
     }
     ctrls->set(controls::AeExposureMode, exposure_mode);
 
     if (params->flicker_period != 0) {
-        ctrls->set(controls::AeFlickerMode, controls::FlickerManual);
+        ctrls->set(controls::AeFlickerMode, controls::AeFlickerModeManual);
         ctrls->set(controls::AeFlickerPeriod, params->flicker_period);
     } else {
-        ctrls->set(controls::AeFlickerMode, controls::FlickerOff);
+        ctrls->set(controls::AeFlickerMode, controls::AeFlickerModeOff);
     }
 
     int awb_mode;
     if (strcmp(params->awb, "incandescent") == 0) {
-        awb_mode = controls::AwbIncandescent;
+        awb_mode = controls::AwbModeIncandescent;
     } else if (strcmp(params->awb, "tungsten") == 0) {
-        awb_mode = controls::AwbTungsten;
+        awb_mode = controls::AwbModeTungsten;
     } else if (strcmp(params->awb, "fluorescent") == 0) {
-        awb_mode = controls::AwbFluorescent;
+        awb_mode = controls::AwbModeFluorescent;
     } else if (strcmp(params->awb, "indoor") == 0) {
-        awb_mode = controls::AwbIndoor;
+        awb_mode = controls::AwbModeIndoor;
     } else if (strcmp(params->awb, "daylight") == 0) {
-        awb_mode = controls::AwbDaylight;
+        awb_mode = controls::AwbModeDaylight;
     } else if (strcmp(params->awb, "cloudy") == 0) {
-        awb_mode = controls::AwbCloudy;
+        awb_mode = controls::AwbModeCloudy;
     } else if (strcmp(params->awb, "custom") == 0) {
-        awb_mode = controls::AwbCustom;
+        awb_mode = controls::AwbModeCustom;
     } else {
-        awb_mode = controls::AwbAuto;
+        awb_mode = controls::AwbModeAuto;
     }
     ctrls->set(controls::AwbMode, awb_mode);
 
-    ctrls->set(
-        controls::ColourGains,
-        Span<const float, 2>({params->awb_gain_red, params->awb_gain_blue}));
+    ctrls->set(controls::ColourGains,
+               {params->awb_gain_red, params->awb_gain_blue});
 
     int denoise_mode;
     if (strcmp(params->denoise, "cdn_off") == 0) {
@@ -523,13 +521,13 @@ static void fill_dynamic_controls(ControlList *ctrls,
 
     int metering_mode;
     if (strcmp(params->metering, "spot") == 0) {
-        metering_mode = controls::MeteringSpot;
+        metering_mode = controls::AeMeteringModeSpot;
     } else if (strcmp(params->metering, "matrix") == 0) {
-        metering_mode = controls::MeteringMatrix;
+        metering_mode = controls::AeMeteringModeMatrix;
     } else if (strcmp(params->metering, "custom") == 0) {
-        metering_mode = controls::MeteringCustom;
+        metering_mode = controls::AeMeteringModeCustom;
     } else {
-        metering_mode = controls::MeteringCentreWeighted;
+        metering_mode = controls::AeMeteringModeCentreWeighted;
     }
     ctrls->set(controls::AeMeteringMode, metering_mode);
 
@@ -544,8 +542,7 @@ static void fill_dynamic_controls(ControlList *ctrls,
     ctrls->set(controls::ExposureValue, params->ev);
 
     int64_t frame_time = (int64_t)(((float)1000000) / params->fps);
-    ctrls->set(controls::FrameDurationLimits,
-               Span<const int64_t, 2>({frame_time, frame_time}));
+    ctrls->set(controls::FrameDurationLimits, {frame_time, frame_time});
 }
 
 bool camera_start(camera_t *cam, parameters_t *params) {

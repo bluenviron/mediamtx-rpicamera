@@ -1,25 +1,25 @@
 diff --git a/.tarball-version b/.tarball-version
 new file mode 100644
-index 00000000..e67b88d9
+index 00000000..27bfe99d
 --- /dev/null
 +++ b/.tarball-version
 @@ -0,0 +1 @@
-+0.7.2-mediamtx
++0.8.0-mediamtx
 diff --git a/meson.build b/meson.build
-index d8e78ed6..5cf92ee0 100644
+index 6d54fc7a..b6631e91 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -2,7 +2,7 @@
 
  project('libcamera', 'c', 'cpp',
      meson_version : '>= 1.0.1',
--    version : '0.7.2',
+-    version : '0.8.0',
 +    version : '9.9.9',
      default_options : [
          'werror=true',
          'warning_level=2',
 diff --git a/src/ipa/meson.build b/src/ipa/meson.build
-index eb7846e4..dbef52bd 100644
+index ab4a1897..1c012072 100644
 --- a/src/ipa/meson.build
 +++ b/src/ipa/meson.build
 @@ -8,12 +8,9 @@ ipa_install_dir = libcamera_libdir / 'ipa'
