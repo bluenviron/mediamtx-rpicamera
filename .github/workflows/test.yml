@@ -40,13 +40,13 @@ jobs:
           path: build/mtxrpicam_64.tar.gz
           name: mtxrpicam_64.tar.gz
 
-  build_64_min_ext_libcamera:
+  build_64_min_libcamera:
     runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v7
 
-      - run: make -f utils.mk build_64_min_ext_libcamera
+      - run: make -f utils.mk build_64_min_libcamera
 
   test_previous_os_32:
     needs: build_32

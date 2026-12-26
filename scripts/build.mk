@@ -50,7 +50,7 @@ build_64: base_previous_os_64
 	mkdir -p build
 	docker run --rm -v $(shell pwd):/o build_64 sh -c "rm -rf /o/build/mtxrpicam_64 && mv /s/build/mtxrpicam_64 /o/build/"
 
-define DOCKERFILE_BUILD_64_MIN_EXT_LIBCAMERA
+define DOCKERFILE_BUILD_64_MIN_LIBCAMERA
 FROM base_previous_os_64
 RUN apt update && apt install -y --no-install-recommends \
     g++ \
@@ -70,9 +70,9 @@ WORKDIR /s
 COPY . .
 RUN meson setup --wrap-mode=default build && DESTDIR=./prefix ninja -C build install
 endef
-export DOCKERFILE_BUILD_64_MIN_EXT_LIBCAMERA
+export DOCKERFILE_BUILD_64_MIN_LIBCAMERA
 
-build_64_min_ext_libcamera: base_previous_os_64
-	echo "$$DOCKERFILE_BUILD_64_MIN_EXT_LIBCAMERA" | docker build --platform=linux/arm64 . -f - -t build_64
+build_64_min_libcamera: base_previous_os_64
+	echo "$$DOCKERFILE_BUILD_64_MIN_LIBCAMERA" | docker build --platform=linux/arm64 . -f - -t build_64
 	mkdir -p build
 	docker run --rm -v $(shell pwd):/o build_64 sh -c "rm -rf /o/build/mtxrpicam_64 && mv /s/build/mtxrpicam_64 /o/build/"
