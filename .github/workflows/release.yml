@@ -25,7 +25,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           path: build/mtxrpicam_32.tar.gz
-          name: mtxrpicam_32.tar.gz
+          archive: false
 
   build_64:
     runs-on: ubuntu-26.04
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           path: build/mtxrpicam_64.tar.gz
-          name: mtxrpicam_64.tar.gz
+          archive: false
 
   notarize:
     needs:
@@ -68,8 +68,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: checksums.sha256
           path: binaries/checksums.sha256
+          archive: false
 
   github_release:
     needs: notarize
